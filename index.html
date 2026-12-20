@@ -558,7 +558,9 @@ async function fromSource(s, catHasYears) {
     }
     if (!id) { badSrc.add(srcKey(s)); return []; }
     const r = await dz('/artist/' + id + '/top', { limit: 50 });
-    return r?.data || [];
+    // solo i brani in cui è l'artista principale (non quelli dove è solo ospite)
+    const all = r?.data || [], own = all.filter(x => x?.artist?.id === id);
+    return own.length >= 5 ? own : all;
   }
   if (s.k === 't') {
     const key = 't:' + s.q; let tot = totals.get(key);
