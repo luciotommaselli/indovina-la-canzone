@@ -356,50 +356,52 @@ const NOW = new Date().getFullYear();
 const DIFF = { 1: { pl: 3, top: 0.35, t: 75 }, 2: { pl: 6, top: 0.7, t: 150 }, 3: { pl: 12, top: 1, t: 300 } };
 
 /* ---------- categorie ----------
-   p = playlist Deezer trovate per parola, a = brani più ascoltati di un artista, t = ricerca libera di brani, c = classifica Deezer di un genere */
+   Ogni categoria pesca i brani più ascoltati su Deezer di artisti scelti a mano (a), più qualche classifica (c) o playlist (p).
+   Nelle categorie per decennio restano solo i brani usciti davvero in quegli anni. */
 const p = q => ({ k: 'p', q }), a = q => ({ k: 'a', q }), t = q => ({ k: 't', q }), c = g => ({ k: 'c', g });
+const A = (...xs) => xs.map(a);
 const CATS = [
   /* Musica italiana */
-  { id: 'itnow', gr: 0, n: 'Italiana di oggi', y: [NOW - 3, NOW], src: [p('top italia'), p('hit italiane del momento'), p('nuova musica italiana'), p('hit italia ' + NOW)] },
-  { id: 'it10', gr: 0, n: 'Italiana anni 2010', y: [2010, 2019], src: [p('hit italiane anni 2010'), p('canzoni italiane anni 2010'), p('italiana 2010s')] },
-  { id: 'it00', gr: 0, n: 'Italiana anni 2000', y: [2000, 2009], src: [p('hit italiane anni 2000'), p('canzoni italiane anni 2000'), p('italiana 2000s')] },
-  { id: 'it90', gr: 0, n: 'Italiana anni 90', y: [1990, 1999], src: [p('hit italiane anni 90'), p('canzoni italiane anni 90'), p('italiana 90s')] },
-  { id: 'it80', gr: 0, n: 'Italiana anni 80', y: [1980, 1989], src: [p('hit italiane anni 80'), p('canzoni italiane anni 80'), p('italiana 80s')] },
-  { id: 'it6070', gr: 0, n: 'Italiana anni 60 e 70', y: [1958, 1979], src: [p('canzoni italiane anni 60'), p('canzoni italiane anni 70'), p('successi italiani anni 60 70')] },
-  { id: 'ita', gr: 0, n: 'Grandi successi italiani (dal 1980)', y: [1980, NOW], src: [p('le più belle canzoni italiane'), p('grandi successi italiani'), p('hit italiane di sempre')] },
-  { id: 'cantautori', gr: 0, n: 'Cantautori', src: [p('cantautori italiani'), p('i grandi cantautori italiani'), p('cantautori')] },
-  { id: 'itrock', gr: 0, n: 'Rock italiano', src: [p('rock italiano'), p('rock italiano anni 90 2000'), p('rock italiano hits')] },
-  { id: 'rapita', gr: 0, n: 'Rap e trap italiano', src: [p('rap italiano'), p('trap italiana'), p('rap italiano hits')] },
-  { id: 'indie', gr: 0, n: 'Indie e itpop', src: [p('indie italiano'), p('itpop'), p('indie pop italiano')] },
-  { id: 'itdance', gr: 0, n: 'Dance italiana', src: [p('dance italiana anni 90'), p('dance italiana'), a("Gigi D'Agostino"), a('Gabry Ponte'), a('Eiffel 65')] },
-  { id: 'napoli', gr: 0, n: 'Musica napoletana', src: [p('canzoni napoletane'), p('musica napoletana'), a('Pino Daniele'), p('rap napoletano')] },
-  { id: 'sanremonew', gr: 0, n: 'Sanremo ultimi anni', y: [NOW - 5, NOW], src: [p('sanremo ' + NOW), p('sanremo ' + (NOW - 1)), p('sanremo ' + (NOW - 2)), p('festival di sanremo')] },
-  { id: 'sanremo', gr: 0, n: 'Sanremo di sempre', src: [p('sanremo successi'), p('vincitori sanremo'), p('festival di sanremo classici')] },
-  { id: 'estate', gr: 0, n: 'Tormentoni estivi', src: [p('tormentoni estivi italiani'), p('tormentoni italiani'), p('tormentoni estate')] },
+  { id: 'itnow', gr: 0, n: 'Italiana di oggi', y: [NOW - 3, NOW], src: A('Olly', 'Geolier', 'Annalisa', 'Angelina Mango', 'Mahmood', 'Elodie', 'Lazza', 'Sfera Ebbasta', 'ANNA', 'Tananai', 'Marco Mengoni', 'Ultimo', 'Achille Lauro', 'Rose Villain', 'Alfa', 'Irama', 'Gazzelle', 'Ghali', 'Lucio Corsi', 'Brunori Sas', 'Sarah Toscano', 'Tedua', 'Shiva', 'Tony Effe', 'Bresh', 'Kid Yugi', 'The Kolors', 'Coma_Cose', 'Fedez', 'Mr.Rain', 'Cesare Cremonini', 'Pinguini Tattici Nucleari') },
+  { id: 'it10', gr: 0, n: 'Italiana anni 2010', y: [2010, 2019], src: A('Marco Mengoni', 'Tiziano Ferro', 'Laura Pausini', 'Jovanotti', 'Fedez', 'J-Ax', 'Emma', 'Alessandra Amoroso', 'Elisa', 'Negramaro', 'Thegiornalisti', 'Calcutta', 'Coez', 'Ermal Meta', 'Francesco Gabbani', 'Måneskin', 'Ultimo', 'Sfera Ebbasta', 'Ghali', 'Mahmood', 'Benji & Fede', 'Annalisa', 'Fabri Fibra', 'Takagi & Ketra', 'Giusy Ferreri', 'Il Volo', 'Max Gazzè', 'Lo Stato Sociale', 'Pinguini Tattici Nucleari', 'Baby K', 'Rovazzi', 'Gué') },
+  { id: 'it00', gr: 0, n: 'Italiana anni 2000', y: [2000, 2009], src: A('Tiziano Ferro', 'Laura Pausini', 'Eros Ramazzotti', 'Vasco Rossi', 'Ligabue', 'Jovanotti', 'Negramaro', 'Elisa', 'Giorgia', 'Gianna Nannini', 'Nek', 'Max Pezzali', 'Zero Assoluto', 'Paola e Chiara', 'Le Vibrazioni', 'Modà', 'Gemelli DiVersi', 'Subsonica', 'Carmen Consoli', 'Gigi D\'Alessio', 'Biagio Antonacci', 'Irene Grandi', 'Alex Britti', 'Sugarfree', 'Finley', 'Fabri Fibra', 'Caparezza', 'Giusy Ferreri', 'Zucchero', 'Marco Carta', 'Cesare Cremonini', 'Raf') },
+  { id: 'it90', gr: 0, n: 'Italiana anni 90', y: [1990, 1999], src: A('883', 'Max Pezzali', 'Jovanotti', 'Vasco Rossi', 'Ligabue', 'Eros Ramazzotti', 'Laura Pausini', 'Gianna Nannini', 'Litfiba', 'Articolo 31', 'Elio e le Storie Tese', 'Raf', 'Zucchero', 'Spagna', 'Irene Grandi', 'Pooh', 'Renato Zero', 'Biagio Antonacci', 'Luca Carboni', 'Alexia', 'Neffa', 'Nek', 'Marina Rei', 'Daniele Silvestri', 'Carmen Consoli', 'Lunapop', 'Gerardina Trovato', 'Andrea Bocelli', 'Mietta', 'Paola Turci', 'Bluvertigo', 'Fiorello') },
+  { id: 'it80', gr: 0, n: 'Italiana anni 80', y: [1980, 1989], src: A('Vasco Rossi', 'Gianna Nannini', 'Zucchero', 'Eros Ramazzotti', 'Raf', 'Umberto Tozzi', 'Righeira', 'Matia Bazar', 'Pooh', 'Toto Cutugno', 'Al Bano & Romina Power', 'Ricchi e Poveri', 'Loredana Bertè', 'Antonello Venditti', 'Lucio Dalla', 'Francesco De Gregori', 'Edoardo Bennato', 'Enrico Ruggeri', 'Luca Carboni', 'Fiorella Mannoia', 'Franco Battiato', 'Gianni Morandi', 'Anna Oxa', 'Riccardo Fogli', 'Sabrina Salerno', 'Den Harrow', 'Alice', 'Mango', 'Stadio', 'Gazebo', 'Ryan Paris', 'Scialpi') },
+  { id: 'it6070', gr: 0, n: 'Italiana anni 60 e 70', y: [1958, 1979], src: A('Mina', 'Adriano Celentano', 'Lucio Battisti', 'Gianni Morandi', 'Rita Pavone', 'Domenico Modugno', 'Patty Pravo', 'Ornella Vanoni', 'Fabrizio De André', 'Francesco Guccini', 'Lucio Dalla', 'Rino Gaetano', 'Pooh', 'Nomadi', 'Equipe 84', 'Massimo Ranieri', 'Claudio Baglioni', 'Antonello Venditti', 'Raffaella Carrà', 'Loredana Bertè', 'Umberto Tozzi', 'Renato Zero', 'Edoardo Bennato', 'Gino Paoli', 'Little Tony', 'Bobby Solo', 'Caterina Caselli', 'Marcella Bella', 'Mia Martini', 'Riccardo Cocciante', 'Alan Sorrenti', 'I Camaleonti') },
+  { id: 'ita', gr: 0, n: 'Grandi successi italiani (dal 1980)', y: [1980, NOW], src: A('Vasco Rossi', 'Ligabue', 'Laura Pausini', 'Eros Ramazzotti', 'Tiziano Ferro', 'Jovanotti', 'Zucchero', 'Gianna Nannini', 'Max Pezzali', '883', 'Marco Mengoni', 'Elisa', 'Negramaro', 'Måneskin', 'Ultimo', 'Annalisa', 'Mahmood', 'Raf', 'Umberto Tozzi', 'Lucio Dalla', 'Antonello Venditti', 'Biagio Antonacci', 'Nek', 'Giorgia', 'Emma', 'Cesare Cremonini', 'Pinguini Tattici Nucleari', 'Articolo 31') },
+  { id: 'cantautori', gr: 0, n: 'Cantautori', src: A('Lucio Battisti', 'Fabrizio De André', 'Francesco De Gregori', 'Lucio Dalla', 'Francesco Guccini', 'Franco Battiato', 'Rino Gaetano', 'Antonello Venditti', 'Claudio Baglioni', 'Ivano Fossati', 'Luigi Tenco', 'Gino Paoli', 'Paolo Conte', 'Edoardo Bennato', 'Pino Daniele', 'Luca Carboni', 'Ron', 'Samuele Bersani', 'Daniele Silvestri', 'Niccolò Fabi', 'Max Gazzè', 'Brunori Sas', 'Vinicio Capossela', 'Fiorella Mannoia', 'Roberto Vecchioni', 'Angelo Branduardi', 'Mango', 'Lucio Corsi') },
+  { id: 'itrock', gr: 0, n: 'Rock italiano', src: A('Vasco Rossi', 'Ligabue', 'Litfiba', 'Negramaro', 'Måneskin', 'Gianna Nannini', 'Piero Pelù', 'Afterhours', 'Subsonica', 'Le Vibrazioni', 'Verdena', 'Marlene Kuntz', 'Modà', 'Timoria', 'Elio e le Storie Tese', 'Bluvertigo', 'Ministri', 'Nomadi', 'PFM', 'Edoardo Bennato', 'Prozac+', 'The Zen Circus', 'Il Teatro degli Orrori') },
+  { id: 'rapita', gr: 0, n: 'Rap e trap italiano', src: A('Sfera Ebbasta', 'Lazza', 'Geolier', 'Marracash', 'Gué', 'Fabri Fibra', 'Salmo', 'Ghali', 'Tedua', 'ANNA', 'Shiva', 'Capo Plaza', 'Tha Supreme', 'Madame', 'Rkomi', 'Articolo 31', 'J-Ax', 'Club Dogo', 'Fedez', 'Emis Killa', 'Caparezza', 'Frankie hi-nrg mc', 'Ernia', 'Coez', 'Gemitaiz', 'MadMan', 'Kid Yugi', 'Tony Effe', 'Paky', 'Baby Gang') },
+  { id: 'indie', gr: 0, n: 'Indie e itpop', src: A('Calcutta', 'Thegiornalisti', 'Tommaso Paradiso', 'Coez', 'Gazzelle', 'Fulminacci', 'Frah Quintale', 'Cosmo', 'Carl Brave', 'Franco126', 'Pinguini Tattici Nucleari', 'Lo Stato Sociale', 'I Cani', 'Brunori Sas', 'Motta', 'Colapesce', 'Ariete', 'Tananai', 'Mecna', 'Venerus', 'Psicologi', 'Galeffi', 'Willie Peyote', 'Canova', 'Lucio Corsi') },
+  { id: 'itdance', gr: 0, n: 'Dance italiana', src: A("Gigi D'Agostino", 'Gabry Ponte', 'Eiffel 65', 'Datura', 'Corona', 'Alexia', 'Prezioso', 'Molella', 'Benny Benassi', 'Spagna', 'Double You', 'Cappella', 'Black Box', 'Ice MC', 'Whigfield', 'Netzwerk', 'Gala', 'DJ Matrix', 'Robert Miles', 'Sabrina Salerno', 'Mo-Do', 'Meduza') },
+  { id: 'napoli', gr: 0, n: 'Musica napoletana', src: A('Pino Daniele', "Nino D'Angelo", "Gigi D'Alessio", 'Massimo Ranieri', 'Renato Carosone', 'Roberto Murolo', 'Peppino di Capri', 'Liberato', 'Geolier', 'Clementino', 'Rocco Hunt', 'Enzo Avitabile', 'Teresa De Sio', 'James Senese', 'Almamegretta', '99 Posse', 'Sal Da Vinci', 'Franco Ricciardi', 'Nu Genea', 'Tullio De Piscopo', 'Enzo Gragnaniello') },
+  { id: 'sanremonew', gr: 0, n: 'Sanremo ultimi anni', y: [NOW - 5, NOW], src: A('Måneskin', 'Mahmood', 'Blanco', 'Marco Mengoni', 'Angelina Mango', 'Geolier', 'Annalisa', 'Olly', 'Lucio Corsi', 'Brunori Sas', 'Achille Lauro', 'Giorgia', 'Elodie', 'Irama', 'Tananai', 'Rose Villain', 'The Kolors', 'Alfa', 'Emma', 'Francesco Gabbani', 'Simone Cristicchi', 'Coma_Cose', 'Ultimo', 'Sarah Toscano', 'Dargen D\'Amico', 'Colapesce', 'Madame', 'La Rappresentante di Lista', 'Mr.Rain', 'Lazza', 'Fedez', 'Bresh') },
+  { id: 'sanremo', gr: 0, n: 'Sanremo di sempre', src: A('Domenico Modugno', 'Gigliola Cinquetti', 'Al Bano & Romina Power', 'Toto Cutugno', 'Ricchi e Poveri', 'Matia Bazar', 'Vasco Rossi', 'Eros Ramazzotti', 'Laura Pausini', 'Andrea Bocelli', 'Giorgia', 'Fiorella Mannoia', 'Anna Oxa', 'Massimo Ranieri', 'Gianni Morandi', 'Marco Mengoni', 'Francesco Gabbani', 'Mahmood', 'Måneskin', 'Ermal Meta', 'Arisa', 'Annalisa', 'Simone Cristicchi', 'Elisa', 'Roberto Vecchioni', 'Enrico Ruggeri', 'Raf', 'Umberto Tozzi', 'Mia Martini', 'Loredana Bertè', 'Pooh') },
+  { id: 'estate', gr: 0, n: 'Tormentoni estivi', src: A('Takagi & Ketra', 'Boomdabash', 'Fred De Palma', 'Baby K', 'Elettra Lamborghini', 'Annalisa', 'Rovazzi', 'Jovanotti', 'Max Pezzali', 'Gabry Ponte', 'Righeira', 'Edoardo Vianello', 'Giusy Ferreri', 'Alvaro Soler', 'J-Ax', 'Ana Mena', 'Paola e Chiara', 'Elodie', 'The Kolors', 'Merk & Kremont', 'Loredana Bertè', 'Fedez').concat([p('tormentoni estivi italiani')]) },
   /* Pop internazionale */
-  { id: 'popnow', gr: 1, n: 'Pop di oggi', y: [NOW - 3, NOW], src: [c(132), p('pop hits ' + NOW), p('today hits'), p('top hits')] },
-  { id: 'pop10', gr: 1, n: 'Pop anni 2010', y: [2010, 2019], src: [p('pop hits 2010s'), p('2010s hits'), p('hits anni 2010')] },
-  { id: 'pop00', gr: 1, n: 'Pop anni 2000', y: [2000, 2009], src: [p('pop hits 2000s'), p('2000s hits'), p('hits anni 2000')] },
-  { id: 'pop90', gr: 1, n: 'Pop anni 90', y: [1990, 1999], src: [p('90s pop hits'), p('90s hits'), p('hits anni 90')] },
-  { id: 'pop80', gr: 1, n: 'Pop anni 80', y: [1980, 1989], src: [p('80s pop hits'), p('80s hits'), p('hits anni 80')] },
-  { id: 'pop6070', gr: 1, n: 'Pop anni 60 e 70', y: [1960, 1979], src: [p('60s hits'), p('70s hits'), p('oldies 60s 70s')] },
+  { id: 'popnow', gr: 1, n: 'Pop di oggi', y: [NOW - 3, NOW], src: [c(132)].concat(A('Taylor Swift', 'Dua Lipa', 'Sabrina Carpenter', 'Billie Eilish', 'The Weeknd', 'Ed Sheeran', 'Harry Styles', 'Olivia Rodrigo', 'Chappell Roan', 'Tate McRae', 'Bruno Mars', 'Lady Gaga', 'ROSÉ', 'Benson Boone', 'Teddy Swims', 'Ariana Grande', 'Miley Cyrus', 'Coldplay', 'Imagine Dragons', 'Doja Cat', 'SZA', 'Charli xcx', 'Gracie Abrams', 'Alex Warren', 'Hozier', 'Justin Bieber')) },
+  { id: 'pop10', gr: 1, n: 'Pop anni 2010', y: [2010, 2019], src: A('Adele', 'Katy Perry', 'Lady Gaga', 'Bruno Mars', 'Rihanna', 'Ed Sheeran', 'Taylor Swift', 'Justin Bieber', 'Ariana Grande', 'Sia', 'Maroon 5', 'One Direction', 'Calvin Harris', 'Avicii', 'Pharrell Williams', 'Meghan Trainor', 'Shawn Mendes', 'Camila Cabello', 'Dua Lipa', 'Imagine Dragons', 'OneRepublic', 'Lorde', 'Sam Smith', 'Ellie Goulding', 'Jessie J', 'Carly Rae Jepsen', 'LMFAO', 'Pitbull', 'David Guetta', 'Major Lazer') },
+  { id: 'pop00', gr: 1, n: 'Pop anni 2000', y: [2000, 2009], src: A('Britney Spears', 'Beyoncé', 'Christina Aguilera', 'Shakira', 'Rihanna', 'Kylie Minogue', 'Justin Timberlake', 'Nelly Furtado', 'Black Eyed Peas', 'Lady Gaga', 'Avril Lavigne', 'Kelly Clarkson', 'P!nk', 'Robbie Williams', 'Coldplay', 'James Blunt', 'Amy Winehouse', 'Gwen Stefani', "Destiny's Child", 'Usher', 'Alicia Keys', 'Katy Perry', 'Leona Lewis', 'Mika', 'Gnarls Barkley', 'The Pussycat Dolls', 'Jennifer Lopez', 'Sugababes', 'Daniel Powter', 'Madonna') },
+  { id: 'pop90', gr: 1, n: 'Pop anni 90', y: [1990, 1999], src: A('Spice Girls', 'Backstreet Boys', 'Britney Spears', 'Whitney Houston', 'Mariah Carey', 'Madonna', 'Céline Dion', 'Ace of Base', 'Take That', 'Roxette', 'Michael Jackson', 'Cher', 'TLC', 'Aqua', 'Robbie Williams', 'Shania Twain', 'Alanis Morissette', 'Eagle-Eye Cherry', 'Natalie Imbruglia', 'Haddaway', 'No Doubt', 'Hanson', 'Bryan Adams', 'George Michael', 'Seal', 'Savage Garden', 'Ricky Martin', 'Lou Bega', 'The Cardigans', 'Westlife') },
+  { id: 'pop80', gr: 1, n: 'Pop anni 80', y: [1980, 1989], src: A('Michael Jackson', 'Madonna', 'Whitney Houston', 'Prince', 'Cyndi Lauper', 'Wham!', 'George Michael', 'Duran Duran', 'a-ha', 'Tears For Fears', 'Culture Club', 'Spandau Ballet', 'Eurythmics', 'Lionel Richie', 'Phil Collins', 'Rick Astley', 'Kim Wilde', 'Pet Shop Boys', 'Depeche Mode', 'Simple Minds', 'Bananarama', 'Kylie Minogue', 'Bonnie Tyler', 'The Human League', 'Soft Cell', 'Talk Talk', 'Alphaville', 'Modern Talking', 'Europe', 'Paul Young') },
+  { id: 'pop6070', gr: 1, n: 'Pop anni 60 e 70', y: [1960, 1979], src: A('The Beatles', 'ABBA', 'Elton John', 'Bee Gees', 'Stevie Wonder', 'The Supremes', 'Simon & Garfunkel', 'The Beach Boys', 'Elvis Presley', 'Aretha Franklin', 'Marvin Gaye', 'The Jackson 5', 'Carpenters', 'Boney M.', 'Donna Summer', 'Gloria Gaynor', 'Rod Stewart', 'Fleetwood Mac', 'The Monkees', 'The Mamas & The Papas', 'Barry White', 'Dusty Springfield', 'Tom Jones', 'Neil Diamond', 'Olivia Newton-John', 'Earth, Wind & Fire') },
   /* Rock */
-  { id: 'rock10', gr: 2, n: 'Rock dal 2010 a oggi', y: [2010, NOW], src: [p('rock hits 2010s'), p('new rock'), p('modern rock hits')] },
-  { id: 'rock00', gr: 2, n: 'Rock anni 2000', y: [2000, 2009], src: [p('2000s rock hits'), p('rock anni 2000'), p('2000s rock anthems')] },
-  { id: 'rock90', gr: 2, n: 'Rock anni 90', y: [1990, 1999], src: [p('90s rock hits'), p('rock anni 90'), p('90s rock anthems')] },
-  { id: 'rock80', gr: 2, n: 'Rock anni 80', y: [1980, 1989], src: [p('80s rock hits'), p('rock anni 80'), p('80s rock anthems')] },
-  { id: 'rock70', gr: 2, n: 'Rock anni 60 e 70', y: [1960, 1979], src: [p('70s rock classics'), p('60s rock classics'), p('classic rock')] },
-  { id: 'alt', gr: 2, n: 'Alternative rock', src: [c(85), p('alternative rock classics'), p('alternative rock'), p('indie rock')] },
+  { id: 'rock10', gr: 2, n: 'Rock dal 2010 a oggi', y: [2010, NOW], src: A('Imagine Dragons', 'Arctic Monkeys', 'Måneskin', 'Muse', 'Foo Fighters', 'The Black Keys', 'Twenty One Pilots', 'Royal Blood', 'Greta Van Fleet', 'Tame Impala', 'Kings of Leon', 'The Killers', 'Linkin Park', 'Florence + The Machine', 'Mumford & Sons', 'Bring Me The Horizon', 'Ghost', 'The Lumineers', 'Cage The Elephant', 'Portugal. The Man', 'Fall Out Boy', 'Paramore', 'Sleep Token', 'Nothing But Thieves', 'Hozier') },
+  { id: 'rock00', gr: 2, n: 'Rock anni 2000', y: [2000, 2009], src: A('Coldplay', 'Linkin Park', 'The Killers', 'Muse', 'Green Day', 'The White Stripes', 'The Strokes', 'Franz Ferdinand', 'Arctic Monkeys', 'Foo Fighters', 'Red Hot Chili Peppers', 'Kings of Leon', 'Evanescence', 'Nickelback', 'The Darkness', 'Kasabian', 'Snow Patrol', 'Keane', 'Oasis', 'U2', 'Queens of the Stone Age', 'Audioslave', 'System Of A Down', 'Blink-182', 'The Offspring', 'My Chemical Romance', 'Thirty Seconds To Mars', 'Placebo', 'The Fratellis', 'Jet') },
+  { id: 'rock90', gr: 2, n: 'Rock anni 90', y: [1990, 1999], src: A('Nirvana', 'Pearl Jam', 'Oasis', 'Blur', 'Red Hot Chili Peppers', 'R.E.M.', 'Radiohead', 'Green Day', 'The Offspring', 'Bon Jovi', "Guns N' Roses", 'Metallica', 'U2', 'Aerosmith', 'The Cranberries', 'The Smashing Pumpkins', 'Soundgarden', 'Alice In Chains', 'Foo Fighters', 'Rage Against The Machine', 'Lenny Kravitz', 'The Verve', 'Garbage', 'Skunk Anansie', 'Bush', 'Stone Temple Pilots', 'Weezer', 'Extreme', '4 Non Blondes', 'Counting Crows') },
+  { id: 'rock80', gr: 2, n: 'Rock anni 80', y: [1980, 1989], src: A('Bon Jovi', "Guns N' Roses", 'U2', 'Dire Straits', 'Def Leppard', 'Van Halen', 'AC/DC', 'Queen', 'The Police', 'Simple Minds', 'Europe', 'Toto', 'Survivor', 'Journey', 'Bruce Springsteen', 'The Cure', 'INXS', 'Bryan Adams', 'Billy Idol', 'Whitesnake', 'Scorpions', 'Foreigner', 'Mötley Crüe', 'Iron Maiden', 'ZZ Top', 'Pat Benatar', 'Joan Jett & the Blackhearts', 'The Clash', 'REO Speedwagon', 'Heart') },
+  { id: 'rock70', gr: 2, n: 'Rock anni 60 e 70', y: [1960, 1979], src: A('The Rolling Stones', 'Led Zeppelin', 'Pink Floyd', 'The Doors', 'Queen', 'The Who', 'Deep Purple', 'Jimi Hendrix', 'Creedence Clearwater Revival', 'Eagles', 'Lynyrd Skynyrd', 'Fleetwood Mac', 'The Beatles', 'David Bowie', 'AC/DC', 'KISS', 'Aerosmith', 'Black Sabbath', 'The Kinks', 'The Animals', 'Santana', 'Janis Joplin', 'Steppenwolf', 'Boston', 'Supertramp', 'Genesis', 'Thin Lizzy', 'Ramones', 'Sex Pistols', 'Dire Straits') },
+  { id: 'alt', gr: 2, n: 'Alternative rock', src: [c(85)].concat(A('Radiohead', 'R.E.M.', 'Pixies', 'Nirvana', 'The Smiths', 'The Cure', 'Arctic Monkeys', 'The Strokes', 'Muse', 'Placebo', 'Interpol', 'Arcade Fire', 'The National', 'Foo Fighters', 'Pearl Jam', 'The Smashing Pumpkins', 'Red Hot Chili Peppers', 'Weezer', 'Blur', 'Oasis', 'The Killers', 'Franz Ferdinand', 'Kings of Leon', 'Tame Impala', 'Garbage', 'The Cranberries', 'Beck', 'Gorillaz')) },
   /* Altri generi */
-  { id: 'comm', gr: 3, n: 'Commerciale e dance (dal 2010)', y: [2010, NOW], src: [c(113), p('musica commerciale'), p('hit commerciali'), p('dance hits')] },
-  { id: 'dance90', gr: 3, n: 'Dance anni 90', y: [1990, 1999], src: [p('dance anni 90'), p('90s dance hits'), p('eurodance 90s')] },
-  { id: 'disco', gr: 3, n: 'Disco e funk', src: [p('disco music anni 70 80'), p('disco funk classics'), p('disco hits')] },
-  { id: 'hiphop', gr: 3, n: 'Hip hop e R&B', src: [c(116), p('hip hop classics'), p('rnb hits'), p('hip hop hits')] },
-  { id: 'latino', gr: 3, n: 'Latino e reggaeton', src: [c(197), p('reggaeton hits'), p('latin hits')] },
+  { id: 'comm', gr: 3, n: 'Commerciale e dance (dal 2010)', y: [2010, NOW], src: [c(113)].concat(A('David Guetta', 'Calvin Harris', 'Avicii', 'Martin Garrix', 'Kygo', 'Dua Lipa', 'Sia', 'Pitbull', 'Major Lazer', 'The Chainsmokers', 'Robin Schulz', 'Clean Bandit', 'Lost Frequencies', 'Alan Walker', 'Marshmello', 'Tiësto', 'Swedish House Mafia', 'Zedd', 'Jonas Blue', 'Felix Jaehn', 'Purple Disco Machine', 'Meduza', 'Gabry Ponte', 'Bob Sinclar', 'Fred again..', 'Imanbek')) },
+  { id: 'dance90', gr: 3, n: 'Dance anni 90', y: [1990, 1999], src: A("Gigi D'Agostino", 'Eiffel 65', 'Corona', 'Haddaway', 'Dr. Alban', '2 Unlimited', 'Snap!', 'Culture Beat', 'La Bouche', 'Ace of Base', 'Alexia', 'Robert Miles', 'Cappella', 'Black Box', 'Whigfield', 'Vengaboys', 'Aqua', 'Daft Punk', 'Faithless', 'The Prodigy', 'Fatboy Slim', 'Mr. President', 'Captain Hollywood Project', 'Ice MC', 'DJ BoBo', 'Real McCoy', 'Gala', 'Sash!', 'Scooter', 'ATB') },
+  { id: 'disco', gr: 3, n: 'Disco e funk', src: A('Bee Gees', 'Donna Summer', 'Gloria Gaynor', 'Chic', 'Earth, Wind & Fire', 'Boney M.', 'ABBA', 'Village People', 'Kool & The Gang', 'Sister Sledge', 'KC & The Sunshine Band', 'Barry White', 'The Trammps', 'Diana Ross', 'Stevie Wonder', 'James Brown', 'Chaka Khan', 'Lipps Inc.', 'Raffaella Carrà', 'Patrick Hernandez', 'Baccara', 'Amanda Lear', 'Giorgio Moroder', 'Cerrone', 'Anita Ward', 'Irene Cara', 'Sylvester', 'The Jacksons', 'Rick James') },
+  { id: 'hiphop', gr: 3, n: 'Hip hop e R&B', src: [c(116)].concat(A('Eminem', '50 Cent', 'Drake', 'Kendrick Lamar', 'JAY-Z', 'Kanye West', 'Dr. Dre', 'Snoop Dogg', '2Pac', 'The Notorious B.I.G.', 'Outkast', 'Missy Elliott', 'Nelly', 'Usher', 'Beyoncé', 'Rihanna', 'Alicia Keys', 'Travis Scott', 'Post Malone', 'Coolio', 'Fugees', 'Lauryn Hill', 'Black Eyed Peas', 'Busta Rhymes', 'Cardi B', 'Nicki Minaj', 'Doja Cat', 'The Weeknd', 'SZA', 'Pharrell Williams')) },
+  { id: 'latino', gr: 3, n: 'Latino e reggaeton', src: [c(197)].concat(A('Bad Bunny', 'J Balvin', 'Daddy Yankee', 'Shakira', 'Ricky Martin', 'Enrique Iglesias', 'Luis Fonsi', 'KAROL G', 'Ozuna', 'Maluma', 'ROSALÍA', 'Nicky Jam', 'Don Omar', 'Pitbull', 'Marc Anthony', 'Juanes', 'Gente de Zona', 'Becky G', 'Anitta', 'Rauw Alejandro', 'Feid', 'Manu Chao', 'Gipsy Kings', 'Los Del Rio', 'Carlos Vives', 'Camila Cabello', 'Jennifer Lopez', 'Alvaro Soler')) },
   /* Cartoni e film */
-  { id: 'sigle', gr: 4, n: 'Sigle dei cartoni', src: [a("Cristina D'Avena"), a('Giorgio Vanni'), p('sigle cartoni animati'), p('sigle cartoni animati anni 80 90')] },
-  { id: 'disney', gr: 4, n: 'Disney e animazione', src: [p('canzoni disney in italiano'), p('disney italiano'), p('canzoni film animazione')] },
-  { id: 'film', gr: 4, n: 'Colonne sonore', src: [c(173), p('colonne sonore film'), p('movie soundtracks')] },
+  { id: 'sigle', gr: 4, n: 'Sigle dei cartoni', src: [a("Cristina D'Avena"), a("Cristina D'Avena"), a('Giorgio Vanni'), a('Giorgio Vanni'), a('I Cavalieri del Re'), a('Enzo Draghi'), p('sigle cartoni animati'), p('sigle cartoni animati anni 80 90')] },
+  { id: 'disney', gr: 4, n: 'Disney e animazione', src: [p('canzoni disney in italiano'), p('disney italiano'), p('canzoni film animazione italiano'), p('disney hits italiano')] },
+  { id: 'film', gr: 4, n: 'Colonne sonore', src: [c(173), p('colonne sonore film'), p('canzoni dei film'), p('movie soundtracks')] },
   /* A scelta */
   { id: 'custom', gr: 5, n: 'A vostra scelta', sp: 1 },
   { id: 'dzpl', gr: 5, n: 'Una playlist Deezer', sp: 1 }
@@ -509,6 +511,7 @@ const clean = s => {
     .trim();
   return c || o;
 };
+const norm = s => clean(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const reissue = s => /remaster|deluxe|anniversary|greatest hits|best of|the very best|collection|anthology|gold\b|essential|raccolta|i successi|hits|compilation/i.test(s || '');
 const songKey = x => clean(x.title_short || x.title).toLowerCase() + '|' + String(x.artist?.name || x.artists?.[0] || '').toLowerCase();
 const srcKey = s => s.k + ':' + (s.q || s.id || s.g || '');
@@ -547,7 +550,12 @@ async function fromSource(s, catHasYears) {
   }
   if (s.k === 'a') {
     let id = artCache.get(s.q);
-    if (id == null) { const r = await dz('/search/artist', { q: s.q, limit: 1 }); id = r?.data?.[0]?.id || 0; artCache.set(s.q, id); }
+    if (id == null) {
+      const r = await dz('/search/artist', { q: s.q, limit: 6 });
+      const list = (r?.data || []).filter(Boolean), want = norm(s.q);
+      const same = list.filter(x => norm(x.name) === want).sort((u, v) => (v.nb_fan || 0) - (u.nb_fan || 0));
+      id = (same[0] || list[0] || {}).id || 0; artCache.set(s.q, id);
+    }
     if (!id) { badSrc.add(srcKey(s)); return []; }
     const r = await dz('/artist/' + id + '/top', { limit: 50 });
     return r?.data || [];
@@ -569,8 +577,32 @@ async function fromSource(s, catHasYears) {
   if (s.k === 'pl') return plTracks(s.id, 0);
   return [];
 }
-// dettagli del brano + anno della prima uscita (cerca le altre edizioni dello stesso brano)
-async function detail(x, cat) {
+// anno della prima uscita da MusicBrainz (archivio musicale aperto): massimo una richiesta al secondo
+let mbLast = 0, mbOff = 0;
+async function mbYear(title, artist) {
+  if (Date.now() < mbOff) return 0;
+  const q = s => String(s).replace(/[+\-&|!(){}\[\]^"~*?:\\\/]/g, ' ').replace(/\s+/g, ' ').trim();
+  const wait = mbLast + 1100 - Date.now(); if (wait > 0) await sleep(wait);
+  mbLast = Date.now();
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const tt = setTimeout(() => ctl && ctl.abort(), 6000);
+  try {
+    const r = await fetch('https://musicbrainz.org/ws/2/recording?fmt=json&limit=40&query=' + enc(`recording:"${q(title)}" AND artist:"${q(artist)}"`), ctl ? { signal: ctl.signal } : {});
+    if (!r.ok) { if (r.status === 503) mbOff = Date.now() + 15000; return 0; }
+    const j = await r.json(), want = norm(title), al = norm(artist);
+    let m = 0;
+    for (const x of j.recordings || []) {
+      if ((x.score || 0) < 80 || norm(x.title) !== want) continue;
+      if (!(x['artist-credit'] || []).some(z => norm(z.name || z.artist?.name) === al)) continue;
+      const y = yearOf(x['first-release-date']);
+      if (y && (!m || y < m)) m = y;
+    }
+    return m;
+  } catch (e) { if (e.name !== 'AbortError') mbOff = Date.now() + 600000; return 0; }
+  finally { clearTimeout(tt); }
+}
+// dettagli del brano + anno della prima uscita
+async function detail(x, cat, yr) {
   const f = await dz('/track/' + x.id);
   const art = f.artist?.name || x.artist?.name || '';
   const others = (f.contributors || []).map(z => z.name).filter(nm => nm && nm !== art);
@@ -582,20 +614,28 @@ async function detail(x, cat) {
     dur: f.duration || x.duration || 30, url: f.link || x.link || ('https://www.deezer.com/track/' + x.id),
     prev: f.preview || x.preview, cat
   };
+  if (yr && o.year && o.year < yr[0] - 1) return o;   // già più vecchio dell'intervallo: scartato senza altre richieste
+  const mb = await mbYear(o.title, art);
+  if (mb && mb <= (o.year || 9999)) { o.year = mb; return o; }
+  // riserva: le altre edizioni dello stesso brano su Deezer
   let found = 0;
   try {
-    const r = await dz('/search', { q: `artist:"${art.replace(/"/g, '')}" track:"${o.title.replace(/"/g, '')}"`, limit: 15 });
-    const want = o.title.toLowerCase(), al = art.toLowerCase(), albums = new Set([f.album?.id]);
-    const ids = [];
+    const r = await dz('/search', { q: art + ' ' + o.title, limit: 25 });
+    const want = norm(o.title), al = norm(art), albums = new Set([f.album?.id]), ids = [];
     for (const z of r?.data || []) {
-      if (z.id === o.id || albums.has(z.album?.id)) continue;
-      if (clean(z.title_short || z.title).toLowerCase() !== want || String(z.artist?.name || '').toLowerCase() !== al) continue;
-      albums.add(z.album?.id); ids.push(z.id); if (ids.length >= 3) break;
+      if (z.id === o.id || albums.has(z.album?.id) || norm(z.artist?.name) !== al) continue;
+      const zt = norm(z.title_short || z.title);
+      if (zt !== want && !(zt.startsWith(want) && want.length > 5)) continue;
+      albums.add(z.album?.id); ids.push(z.id); if (ids.length >= 4) break;
     }
     for (const tid of ids) { try { const y = yearOf((await dz('/track/' + tid)).release_date); if (y && (!found || y < found)) found = y; } catch (e) {} }
   } catch (e) {}
   if (found && (!o.year || found < o.year)) o.year = found;
-  if (reissue(o.album) && (!found || found >= yearOf(f.release_date))) o.yq = 1;
+  if (!found || found >= yearOf(f.release_date)) {
+    let comp = reissue(o.album);
+    if (!comp && f.album?.id) { try { comp = (await dz('/album/' + f.album.id)).record_type === 'compile'; } catch (e) {} }
+    if (comp) o.yq = 1;
+  }
   return o;
 }
 async function pickTrack(catId, relax = 0) {
@@ -608,13 +648,14 @@ async function pickTrack(catId, relax = 0) {
   let list = shuffle(srcs).filter(s => !badSrc.has(srcKey(s)));
   if (!list.length) list = shuffle(srcs);
   const d = DIFF[game.o.diff] || DIFF[2];
-  let lastErr = null, checks = 0;
-  for (let i = 0; i < Math.min(8, list.length * 2) && checks < 8; i++) {
+  let lastErr = null, checks = 0, histHit = false;
+  for (let i = 0; i < Math.min(10, list.length * 2) && checks < 12; i++) {
     const s = list[i % list.length];
     let items;
     try { items = await fromSource(s, !!cat.y); }
     catch (e) { if (e.net) throw e; lastErr = e; continue; }
     let ok = items.filter(x => good(x, relax));
+    if (!relax && items.some(x => hist.includes(x?.id))) histHit = true;
     if (!ok.length) continue;
     ok.sort((u, v) => (v.rank || 0) - (u.rank || 0));
     ok = ok.slice(0, Math.max(1, Math.ceil(ok.length * d.top)));
@@ -622,13 +663,13 @@ async function pickTrack(catId, relax = 0) {
     for (const x of shuffle(pref.length ? pref : ok).slice(0, 3)) {
       checks++;
       let o;
-      try { o = await detail(x, catId); } catch (e) { if (e.net) throw e; lastErr = e; continue; }
+      try { o = await detail(x, catId, yr); } catch (e) { if (e.net) throw e; lastErr = e; continue; }
       if (!o.prev) continue;
-      if (yr && (!o.year || o.year < yr[0] - 1 || o.year > yr[1])) { game.keys.push(songKey(o)); continue; }
+      if (yr && (!o.year || o.yq || o.year < yr[0] - 1 || o.year > yr[1])) { game.keys.push(songKey(o)); continue; }
       return o;
     }
   }
-  if (!relax) return pickTrack(catId, 1);
+  if (!relax && histHit) return pickTrack(catId, 1);
   throw new Error(`Non trovo brani per "${cat.n}"${yr ? ' in questo periodo' : ''}. Prova un'altra categoria o un altro periodo.` + (lastErr ? ' (' + lastErr.message + ')' : ''));
 }
 let prefetchP = null;
